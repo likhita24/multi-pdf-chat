@@ -1,45 +1,58 @@
-# MultiPDF Chat App
+# MultiPDF Chat App — With Document Management
 
-## Introduction
+This is a Streamlit application that enables chatting with PDF documents using OpenAI embeddings + vector search.
 
----
-
-The **MultiPDF Chat App** is a Python application that allows you to chat with multiple PDF documents. You can ask questions using natural language, and the app provides relevant answers based on the PDF content. The app uses a language model to generate accurate responses and only answers questions related to the loaded PDFs.
-
-## How It Works
+You can upload multiple PDFs, select which ones to include in context, process them into embeddings, and then ask questions — the model will answer based only on selected PDFs.
 
 ---
 
-1. **PDF Loading:** Extracts text from multiple PDF documents.
-2. **Text Chunking:** Splits text into smaller chunks for efficient processing.
-3. **Language Model:** Generates embeddings of text chunks using a language model.
-4. **Similarity Matching:** Compares user queries with text chunks to find the most relevant content.
-5. **Response Generation:** Uses the language model to generate answers based on the selected chunks.
+## Core Task — Document Management (Assignment Requirement)
 
-## Dependencies and Installation
+Originally the app treated *all uploaded PDFs* as one group and always used everything.
+
+This implementation adds full user control:
+
+| Requirement from task | Status |
+|-----------------------|--------|
+| Maintain list of uploaded PDFs in session | ✅ implemented |
+| Allow user to select which documents are active | ✅ checkbox per document |
+| Remove / delete individual PDFs | ✅ delete button next to each file |
+| Vectorstore uses only selected docs | ✅ processing triggered manually |
+| Chat answers only use processed selected docs | ✅ conversation bound to processed selection |
+
+### Behaviour Summary
+
+- Upload PDFs → they appear in “Your Documents”
+- You can select / unselect documents individually
+- You must press **Process Selected Documents** to rebuild the embeddings
+- If you change selection or delete a file → app warns you that reprocessing is needed
+- Deleting a file removes it from all state and it will not be used anymore
+
+> This makes document context explicit, controlled, and consistent.
 
 ---
 
-1. Clone the repository:
+## How It Works (High Level)
 
-   ```bash
-   git clone <repo-url>
-   ```
-2. Install required dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Add your OpenAI API key to the `.env` file.
-
-## Usage
+- Extract text from PDF files
+- Split into chunks
+- Create embeddings
+- Store in VectorStore (FAISS)
+- LLM answers questions using similarity search
 
 ---
 
-Run the app using Streamlit:
+## Installation & Setup
 
 ```bash
+git clone <repo-url>
+cd <repo-folder>
+
+python -m venv venv   
+source venv/bin/activate  # Mac/Linux
+venv\Scripts\activate  # Windows
+
+pip install -r requirements.txt
+
 streamlit run app.py
 ```
-
----
